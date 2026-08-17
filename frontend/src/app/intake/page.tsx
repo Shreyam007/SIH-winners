@@ -217,14 +217,14 @@ export default function IntakePage() {
 
   return (
     <div className="flex flex-col min-h-[calc(100dvh-5.5rem)] max-w-3xl mx-auto relative pb-36 sm:pb-32 w-full overflow-x-hidden">
-      {/* Top Progress bar */}
-      <div className="sticky top-14 sm:top-16 z-30 bg-background/95 backdrop-blur-md py-2 border-b border-border mb-4 w-full">
-        <div className="flex items-center justify-between gap-2">
+      {/* Top Progress Card */}
+      <div className="bg-card border border-border p-3 sm:p-4 rounded-2xl shadow-sm mb-4 w-full">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex-1 min-w-0">
             <ProgressBar currentStep={currentStepIndex + 1} totalSteps={MULTILINGUAL_QUESTIONS.length} />
           </div>
-          <div className="text-[10px] sm:text-[11px] font-bold text-accent px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-accent/10 shrink-0 border border-accent/20">
-            Gemini Audio
+          <div className="text-[11px] font-bold text-accent px-2.5 py-1 rounded-full bg-accent/10 shrink-0 border border-accent/20">
+            Gemini Audio: {langLabelMap[language]}
           </div>
         </div>
       </div>
