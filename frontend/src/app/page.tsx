@@ -6,7 +6,7 @@ import { Plus, Radio, Zap } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import ApplicationCard, { Application } from "@/components/dashboard/ApplicationCard";
-import LandingPage from "@/app/landing/page";
+import LandingContent from "@/components/landing/LandingContent";
 import { useApplicationStream } from "@/hooks/useApplicationStream";
 
 const INITIAL_APPLICATIONS: Application[] = [
@@ -67,7 +67,7 @@ export default function Home() {
   };
 
   if (!hasApplications) {
-    return <LandingPage />;
+    return <LandingContent />;
   }
 
   return (
