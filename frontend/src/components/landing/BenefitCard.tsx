@@ -9,7 +9,7 @@ interface BenefitCardProps {
 
 export default function BenefitCard({ icon: Icon, title, description }: BenefitCardProps) {
   return (
-    <div className="flex items-start gap-4 p-4 rounded-xl bg-card border border-border shadow-xs hover:border-accent/40 transition-colors">
+    <div className="flex items-start gap-4 p-4 rounded-xl bg-card border border-border shadow-sm hover:border-accent/40 transition-colors">
       <div className="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0">
         <Icon className="w-5 h-5" />
       </div>

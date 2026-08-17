@@ -24,7 +24,7 @@ export default function FilterPills({
               onClick={() => onSelectCategory(cat)}
               className={`snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-accent ${
                 isSelected
-                  ? "bg-primary text-white shadow-xs"
+                  ? "bg-primary text-white shadow-sm"
                   : "bg-card border border-border text-secondary hover:bg-muted"
               }`}
               aria-pressed={isSelected}

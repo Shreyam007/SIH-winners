@@ -35,22 +35,22 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto py-8 space-y-6">
+    <div className="max-w-md mx-auto py-6 sm:py-10 space-y-6">
       <div className="text-center space-y-2">
-        <h1 className="text-2xl font-bold text-primary">Login to YojanaMitra</h1>
-        <p className="text-xs text-muted-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold text-primary">Login to YojanaMitra</h1>
+        <p className="text-xs sm:text-sm text-muted-foreground">
           Enter your mobile number to receive a one-time password (OTP)
         </p>
       </div>
 
-      <div className="bg-card border border-border p-6 rounded-2xl shadow-xs space-y-4">
+      <div className="bg-card border border-border p-5 sm:p-8 rounded-2xl shadow-sm space-y-4">
         {step === "phone" ? (
           <form onSubmit={handleSendOtp} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-secondary block">
                 Mobile Number
               </label>
-              <div className="flex items-center gap-2 bg-muted/60 border border-border rounded-xl px-3 py-2 focus-within:border-accent">
+              <div className="flex items-center gap-2 bg-muted/60 border border-border rounded-xl px-3.5 py-2.5 focus-within:border-accent">
                 <Phone className="w-4 h-4 text-muted-foreground shrink-0" />
                 <span className="text-sm font-semibold text-secondary">+91</span>
                 <input
@@ -68,7 +68,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || phone.length < 10}
-              className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-accent text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-xs hover:bg-accent/90 disabled:opacity-50"
+              className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-accent text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-accent/90 disabled:opacity-50 transition-all"
             >
               <span>{loading ? "Sending OTP..." : "Get OTP Code"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function LoginPage() {
               <label className="text-xs font-semibold text-secondary block">
                 Enter 6-Digit OTP sent to +91 {phone}
               </label>
-              <div className="flex items-center gap-2 bg-muted/60 border border-border rounded-xl px-3 py-2 focus-within:border-accent">
+              <div className="flex items-center gap-2 bg-muted/60 border border-border rounded-xl px-3.5 py-2.5 focus-within:border-accent">
                 <Lock className="w-4 h-4 text-muted-foreground shrink-0" />
                 <input
                   type="text"
@@ -92,7 +92,7 @@ export default function LoginPage() {
                   required
                 />
               </div>
-              <p className="text-[11px] text-muted-foreground text-center">
+              <p className="text-[11px] text-muted-foreground text-center pt-1">
                 Demo OTP Code: <span className="font-bold text-accent font-mono">123456</span>
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || otp.length < 4}
-              className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-accent text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-xs hover:bg-accent/90 disabled:opacity-50"
+              className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-accent text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-accent/90 disabled:opacity-50 transition-all"
             >
               <CheckCircle className="w-4 h-4" />
               <span>{loading ? "Verifying..." : "Verify OTP & Continue"}</span>

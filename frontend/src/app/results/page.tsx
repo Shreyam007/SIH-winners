@@ -56,10 +56,10 @@ export default function ResultsPage() {
   const eligibleCount = filteredSchemes.filter((s) => s.status === "eligible").length;
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 py-2">
+    <div className="w-full space-y-6 py-2">
       {/* Header text */}
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-primary">
+      <div className="space-y-1 bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-primary">
           You may be eligible for {eligibleCount} schemes
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground">
@@ -74,8 +74,8 @@ export default function ResultsPage() {
         onSelectCategory={setSelectedCategory}
       />
 
-      {/* Scheme Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+      {/* Responsive Scheme Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pt-1">
         {filteredSchemes.map((scheme) => (
           <SchemeCard key={scheme.id} scheme={scheme} />
         ))}

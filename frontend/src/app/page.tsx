@@ -71,22 +71,22 @@ export default function Home() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 py-2 relative pb-20">
+    <div className="w-full space-y-6 py-2 relative pb-20 lg:pb-12">
       {/* Header section */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-primary">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-primary">
             {t("welcomeBack")}, {user?.name || "Rajesh"}
           </h1>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Track and manage your government scheme applications.
+          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+            Track and manage your government scheme applications in real-time.
           </p>
         </div>
 
         {/* Toggle demo button */}
         <button
           onClick={() => setHasApplications(false)}
-          className="text-[10px] text-muted-foreground hover:text-accent underline font-mono"
+          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-muted text-secondary hover:bg-border transition-colors font-mono"
           title="Toggle preview between new user & returning user"
         >
           [Switch to Landing]
@@ -94,15 +94,15 @@ export default function Home() {
       </div>
 
       {/* Section Divider & Live SSE Connection Badge */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between border-b border-border pb-2 flex-wrap gap-2">
-          <h2 className="text-sm font-bold tracking-wider text-secondary uppercase">
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-border pb-3 flex-wrap gap-2">
+          <h2 className="text-xs sm:text-sm font-bold tracking-wider text-secondary uppercase">
             {t("yourApplications")} ({applications.length})
           </h2>
 
           <div className="flex items-center gap-3">
             {/* Live SSE status indicator */}
-            <div className="flex items-center gap-1.5 text-xs text-status-approved-fg font-semibold">
+            <div className="flex items-center gap-1.5 text-xs text-status-approved-fg font-semibold bg-status-approved-bg/60 px-2.5 py-1 rounded-full border border-status-approved-fg/20">
               <Radio className="w-3.5 h-3.5 animate-pulse motion-reduce:animate-none" />
               <span>{isLiveConnected ? "SSE Stream Connected" : "Local Sync Active"}</span>
             </div>
@@ -111,17 +111,17 @@ export default function Home() {
             <button
               onClick={handleAdminStatusFlip}
               disabled={triggering}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent/10 border border-accent/30 text-accent text-[11px] font-bold hover:bg-accent hover:text-white transition-all shadow-xs focus-visible:ring-2 focus-visible:ring-accent"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent/10 border border-accent/30 text-accent text-xs font-bold hover:bg-accent hover:text-white transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-accent"
               title="Click to simulate officer approving application live via SSE stream"
             >
-              <Zap className="w-3 h-3" />
+              <Zap className="w-3.5 h-3.5" />
               <span>{triggering ? "Approving..." : "Demo: Approve #102 Live"}</span>
             </button>
           </div>
         </div>
 
-        {/* Stacked Application Cards */}
-        <div className="space-y-3">
+        {/* Responsive Grid for Application Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {applications.map((app) => (
             <ApplicationCard key={app.id} application={app} />
           ))}
@@ -131,7 +131,7 @@ export default function Home() {
       {/* Floating Action Button (FAB) */}
       <Link
         href="/landing"
-        className="fixed bottom-20 lg:bottom-8 right-6 z-40 w-14 h-14 rounded-full bg-accent text-white flex items-center justify-center shadow-lg hover:bg-accent/90 transition-all transform hover:scale-105 focus-visible:ring-4 focus-visible:ring-accent"
+        className="fixed bottom-20 lg:bottom-10 right-6 sm:right-8 z-40 w-14 h-14 rounded-2xl bg-accent text-white flex items-center justify-center shadow-xl hover:bg-accent/90 transition-all transform hover:scale-105 focus-visible:ring-4 focus-visible:ring-accent"
         aria-label="Find new schemes"
         title="Check eligibility for new schemes"
       >

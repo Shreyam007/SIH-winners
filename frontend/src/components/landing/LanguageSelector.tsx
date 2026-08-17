@@ -27,7 +27,7 @@ export default function LanguageSelector() {
               onClick={() => setLanguage(opt.id)}
               className={`min-h-[44px] px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all focus-visible:ring-2 focus-visible:ring-accent ${
                 isSelected
-                  ? "bg-accent/10 border-accent text-accent shadow-xs"
+                  ? "bg-accent/10 border-accent text-accent shadow-sm"
                   : "bg-card border-border text-secondary hover:bg-muted/50"
               }`}
               aria-pressed={isSelected}

@@ -57,7 +57,7 @@ export default function SchemeApplyPage({ params }: { params: { slug: string } }
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 py-2">
+    <div className="max-w-3xl mx-auto space-y-6 py-2">
       {/* Back button */}
       <Link
         href="/results"
@@ -68,36 +68,36 @@ export default function SchemeApplyPage({ params }: { params: { slug: string } }
       </Link>
 
       {/* Scheme Header */}
-      <div className="bg-card border border-border rounded-2xl p-5 shadow-xs space-y-3">
-        <span className="px-2.5 py-1 rounded-md bg-muted text-accent text-xs font-semibold uppercase tracking-wide">
+      <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-3">
+        <span className="inline-block px-2.5 py-1 rounded-md bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wide">
           Official Government Benefit
         </span>
-        <h1 className="text-2xl font-bold text-primary">{schemeTitle}</h1>
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-primary">{schemeTitle}</h1>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
           Follow the checklist below to submit your application. All documents will be verified by the district nodal officer.
         </p>
       </div>
 
       {submitted ? (
-        <div className="bg-status-approved-bg border border-status-approved-fg/30 p-6 rounded-2xl text-center space-y-3">
+        <div className="bg-status-approved-bg border border-status-approved-fg/30 p-6 sm:p-8 rounded-2xl text-center space-y-3">
           <div className="w-12 h-12 rounded-full bg-status-approved-fg text-white flex items-center justify-center mx-auto shadow-sm">
             <CheckCircle2 className="w-7 h-7" />
           </div>
           <h2 className="text-xl font-bold text-primary">Application Submitted Successfully!</h2>
-          <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-sm mx-auto">
             Your application reference ID is <span className="font-mono font-bold">YM-2026-8841</span>. Track status anytime on your dashboard.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-accent text-white font-semibold text-xs shadow-xs hover:bg-accent/90"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-accent text-white font-semibold text-xs sm:text-sm shadow-sm hover:bg-accent/90 transition-colors"
           >
             Go to Dashboard
           </Link>
         </div>
       ) : (
         /* Document Checklist */
-        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-primary flex items-center gap-2">
+        <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <h2 className="text-base sm:text-lg font-bold text-primary flex items-center gap-2">
             <FileText className="w-5 h-5 text-accent" />
             Required Document Checklist
           </h2>
@@ -106,11 +106,11 @@ export default function SchemeApplyPage({ params }: { params: { slug: string } }
             {checklist.map((doc) => (
               <div
                 key={doc.id}
-                className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/80 bg-background/50 hover:bg-background transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border border-border/80 bg-background/50 hover:bg-background transition-colors"
               >
-                <div className="space-y-0.5 max-w-[70%]">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sm text-primary">{doc.name}</span>
+                <div className="space-y-1 sm:max-w-[70%]">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-semibold text-sm sm:text-base text-primary">{doc.name}</span>
                     {doc.uploaded && (
                       <span className="text-[10px] bg-status-approved-bg text-status-approved-fg font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" /> Ready
@@ -122,10 +122,10 @@ export default function SchemeApplyPage({ params }: { params: { slug: string } }
 
                 <button
                   onClick={() => toggleUpload(doc.id)}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all focus-visible:ring-2 focus-visible:ring-accent shrink-0 ${
                     doc.uploaded
                       ? "bg-muted text-secondary hover:bg-border"
-                      : "bg-accent text-white hover:bg-accent/90"
+                      : "bg-accent text-white hover:bg-accent/90 shadow-sm"
                   }`}
                 >
                   <Upload className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export default function SchemeApplyPage({ params }: { params: { slug: string } }
 
           <button
             onClick={handleSubmit}
-            className="w-full min-h-[48px] mt-4 px-4 py-3 rounded-xl bg-accent text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md hover:bg-accent/90 transition-all focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full min-h-[48px] mt-4 px-4 py-3 rounded-2xl bg-accent text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md hover:bg-accent/90 transition-all focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span>Submit Application Now</span>
             <Send className="w-4 h-4" />

@@ -216,14 +216,14 @@ export default function IntakePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-[calc(100dvh-5rem)] max-w-2xl mx-auto relative pb-36">
+    <div className="flex flex-col min-h-[calc(100dvh-5.5rem)] max-w-3xl mx-auto relative pb-36 sm:pb-32">
       {/* Top Progress bar */}
-      <div className="sticky top-16 z-30 bg-background/95 backdrop-blur-xs py-2 border-b border-border mb-4 flex items-center justify-between gap-4">
-        <div className="flex-1">
+      <div className="sticky top-16 z-30 bg-background/95 backdrop-blur-md py-2.5 border-b border-border mb-4 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div className="flex-1 w-full sm:w-auto">
           <ProgressBar currentStep={currentStepIndex + 1} totalSteps={MULTILINGUAL_QUESTIONS.length} />
         </div>
-        <div className="text-[11px] font-bold text-accent px-2.5 py-1 rounded-full bg-accent/10 shrink-0">
-          Gemini Audio Pipeline: {langLabelMap[language]}
+        <div className="text-[11px] font-bold text-accent px-2.5 py-1 rounded-full bg-accent/10 shrink-0 border border-accent/20">
+          Gemini Audio: {langLabelMap[language]}
         </div>
       </div>
 
@@ -233,7 +233,7 @@ export default function IntakePage() {
           if (msg.sender === "user") {
             return (
               <div key={msg.id} className="flex justify-end">
-                <div className="max-w-[80%] bg-accent text-white px-4 py-2.5 rounded-2xl rounded-tr-xs text-sm font-medium shadow-xs">
+                <div className="max-w-[85%] sm:max-w-[75%] lg:max-w-[65%] bg-accent text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-sm font-medium shadow-sm">
                   {msg.text}
                 </div>
               </div>
@@ -241,13 +241,13 @@ export default function IntakePage() {
           }
 
           return (
-            <div key={msg.id} className="flex gap-3 items-start">
-              <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+            <div key={msg.id} className="flex gap-2.5 sm:gap-3 items-start">
+              <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                 <Bot className="w-4 h-4" />
               </div>
-              <div className="max-w-[85%] bg-card border border-border p-4 rounded-2xl rounded-tl-xs shadow-xs space-y-2 relative group">
+              <div className="max-w-[88%] sm:max-w-[80%] lg:max-w-[70%] bg-card border border-border p-3.5 sm:p-4 rounded-2xl rounded-tl-none shadow-sm space-y-2 relative group">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-semibold text-primary text-base leading-snug">{msg.text}</p>
+                  <p className="font-semibold text-primary text-sm sm:text-base leading-snug">{msg.text}</p>
                   <button
                     onClick={() => speakText(msg.text)}
                     className="p-1.5 rounded-lg bg-muted text-secondary hover:bg-accent hover:text-white transition-colors shrink-0"
@@ -268,10 +268,10 @@ export default function IntakePage() {
 
         {isLoading && (
           <div className="flex gap-3 items-start">
-            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="bg-card border border-border px-4 py-3 rounded-2xl rounded-tl-xs shadow-xs text-xs text-muted-foreground animate-pulse">
+            <div className="bg-card border border-border px-4 py-3 rounded-2xl rounded-tl-none shadow-sm text-xs text-muted-foreground animate-pulse">
               Analyzing criteria with YojanaMitra LangGraph agent in {langLabelMap[language]}...
             </div>
           </div>
@@ -279,12 +279,12 @@ export default function IntakePage() {
 
         {/* Quick Option Pills */}
         {!isLoading && currentQ && (
-          <div className="pl-11 pt-1 flex flex-wrap gap-2">
+          <div className="pl-9 sm:pl-11 pt-1 flex flex-wrap gap-2">
             {(currentQ.quickOptions[language] || currentQ.quickOptions.en).map((opt) => (
               <button
                 key={opt}
                 onClick={() => handleSend(opt)}
-                className="px-3.5 py-2 rounded-xl bg-card border border-accent/40 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-all shadow-xs focus-visible:ring-2 focus-visible:ring-accent"
+                className="px-3 sm:px-3.5 py-2 rounded-xl bg-card border border-accent/40 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {opt}
               </button>
@@ -297,7 +297,7 @@ export default function IntakePage() {
 
       {/* Non-blocking Dismissible Status & Error Notice */}
       {(isListening || isTranscribing || errorMsg) && (
-        <div className="fixed bottom-24 lg:bottom-20 left-0 right-0 z-40 px-4 pointer-events-none">
+        <div className="fixed bottom-24 lg:bottom-20 left-0 right-0 z-40 px-3 sm:px-4 pointer-events-none">
           <div className="max-w-2xl mx-auto space-y-2 pointer-events-auto">
             {errorMsg && (
               <div className="bg-card border border-destructive/40 text-destructive text-xs p-3 rounded-xl flex items-center justify-between gap-3 shadow-lg">
@@ -317,7 +317,7 @@ export default function IntakePage() {
 
             {isTranscribing && (
               <div className="bg-accent text-white text-xs p-3 rounded-xl flex items-center gap-2 shadow-lg animate-pulse motion-reduce:animate-none">
-                <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" />
+                <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none shrink-0" />
                 <span className="font-semibold">Transcribing audio via Gemini 2.0 Flash ({langLabelMap[language]})...</span>
               </div>
             )}
@@ -325,12 +325,12 @@ export default function IntakePage() {
             {isListening && !isTranscribing && (
               <div className="bg-destructive text-white text-xs p-3 rounded-xl flex items-center justify-between gap-3 shadow-lg animate-pulse motion-reduce:animate-none">
                 <div className="flex items-center gap-2">
-                  <Mic className="w-4 h-4" />
+                  <Mic className="w-4 h-4 shrink-0" />
                   <span className="font-semibold">Recording audio ({langLabelMap[language]})... Tap mic to stop</span>
                 </div>
                 <button
                   onClick={toggleListening}
-                  className="text-[11px] font-bold underline px-2 py-0.5 rounded bg-white/20 hover:bg-white/30"
+                  className="text-[11px] font-bold underline px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 shrink-0"
                 >
                   Stop
                 </button>
@@ -340,9 +340,9 @@ export default function IntakePage() {
         </div>
       )}
 
-      {/* Fixed Bottom Input Bar using dvh */}
-      <div className="fixed bottom-16 lg:bottom-4 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3">
-        <div className="max-w-2xl mx-auto flex items-center gap-2">
+      {/* Fixed Bottom Input Bar using dvh and pb-safe */}
+      <div className="fixed bottom-16 lg:bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3 pb-safe">
+        <div className="max-w-3xl mx-auto flex items-center gap-2">
           {isSupported ? (
             <MicButton
               isListening={isListening}
@@ -375,7 +375,7 @@ export default function IntakePage() {
             <button
               onClick={() => handleSend()}
               disabled={!inputValue.trim() || isLoading || isTranscribing}
-              className="w-10 h-10 rounded-lg bg-accent text-white flex items-center justify-center shrink-0 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shrink-0 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />

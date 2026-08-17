@@ -44,7 +44,7 @@ export default function ApplicationCard({ application }: { application: Applicat
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+    <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 flex flex-col justify-between h-full hover:shadow-md transition-all">
       <div className="flex items-start justify-between gap-3">
         <div>
           <span className="px-2 py-0.5 rounded bg-muted text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">
@@ -62,7 +62,7 @@ export default function ApplicationCard({ application }: { application: Applicat
         {getStatusBadge()}
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-border/60 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between pt-2 border-t border-border/60 text-xs text-muted-foreground mt-auto">
         <div className="flex items-center gap-1.5">
           <History className="w-3.5 h-3.5 text-accent" />
           <span>

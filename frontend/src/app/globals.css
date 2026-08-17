@@ -21,6 +21,9 @@
   --status-review-bg: #FEF3C7;
   --status-submitted-fg: #0369A1;
   --status-submitted-bg: #DBEAFE;
+  /* Safe area inset variables for mobile notch/home bar */
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sat: env(safe-area-inset-top, 0px);
 }
 
 body {
@@ -28,12 +31,19 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-atkinson), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Accessibility focus styles */
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Safe area padding helper */
+.pb-safe {
+  padding-bottom: max(1rem, var(--sab));
 }
 
 /* Scrollbar styling for horizontal pill scroll */
@@ -44,3 +54,11 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Fluid responsive typography helper */
+@supports (font-size: clamp(1rem, 1vw, 2rem)) {
+  .fluid-title {
+    font-size: clamp(1.35rem, 3.5vw, 2.25rem);
+  }
+}
+

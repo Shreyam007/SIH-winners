@@ -29,7 +29,7 @@ export default function RootLayout({
         <AuthProvider>
           <LanguageProvider>
             <TopNav />
-            <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-24 lg:pb-8">
+            <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 pb-24 lg:pb-12">
               {children}
             </main>
             <BottomTabBar />
