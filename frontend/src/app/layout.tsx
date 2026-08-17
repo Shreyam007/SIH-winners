@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -18,14 +18,22 @@ export const metadata: Metadata = {
   description: "Find and apply for government schemes and benefits tailored to your family.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={atkinson.variable}>
-      <body className="antialiased min-h-dvh flex flex-col bg-background text-foreground">
+    <html lang="en" className={`${atkinson.variable} overflow-x-hidden`}>
+      <body className="antialiased min-h-dvh flex flex-col bg-background text-foreground overflow-x-hidden w-full max-w-full">
         <AuthProvider>
           <LanguageProvider>
             <TopNav />

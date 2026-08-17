@@ -216,24 +216,26 @@ export default function IntakePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-[calc(100dvh-5.5rem)] max-w-3xl mx-auto relative pb-36 sm:pb-32">
+    <div className="flex flex-col min-h-[calc(100dvh-5.5rem)] max-w-3xl mx-auto relative pb-36 sm:pb-32 w-full overflow-x-hidden">
       {/* Top Progress bar */}
-      <div className="sticky top-16 z-30 bg-background/95 backdrop-blur-md py-2.5 border-b border-border mb-4 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
-        <div className="flex-1 w-full sm:w-auto">
-          <ProgressBar currentStep={currentStepIndex + 1} totalSteps={MULTILINGUAL_QUESTIONS.length} />
-        </div>
-        <div className="text-[11px] font-bold text-accent px-2.5 py-1 rounded-full bg-accent/10 shrink-0 border border-accent/20">
-          Gemini Audio: {langLabelMap[language]}
+      <div className="sticky top-14 sm:top-16 z-30 bg-background/95 backdrop-blur-md py-2 border-b border-border mb-4 w-full">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex-1 min-w-0">
+            <ProgressBar currentStep={currentStepIndex + 1} totalSteps={MULTILINGUAL_QUESTIONS.length} />
+          </div>
+          <div className="text-[10px] sm:text-[11px] font-bold text-accent px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-accent/10 shrink-0 border border-accent/20">
+            Gemini Audio
+          </div>
         </div>
       </div>
 
       {/* Chat Thread */}
-      <div className="flex-1 space-y-4 px-1 overflow-y-auto">
+      <div className="flex-1 space-y-4 px-0.5 overflow-y-auto w-full">
         {messages.map((msg) => {
           if (msg.sender === "user") {
             return (
-              <div key={msg.id} className="flex justify-end">
-                <div className="max-w-[85%] sm:max-w-[75%] lg:max-w-[65%] bg-accent text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-sm font-medium shadow-sm">
+              <div key={msg.id} className="flex justify-end w-full">
+                <div className="max-w-[85%] sm:max-w-[75%] bg-accent text-white px-3.5 sm:px-4 py-2.5 rounded-2xl rounded-tr-none text-sm font-medium shadow-sm break-words">
                   {msg.text}
                 </div>
               </div>
@@ -241,13 +243,13 @@ export default function IntakePage() {
           }
 
           return (
-            <div key={msg.id} className="flex gap-2.5 sm:gap-3 items-start">
+            <div key={msg.id} className="flex gap-2 sm:gap-3 items-start w-full overflow-hidden">
               <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                 <Bot className="w-4 h-4" />
               </div>
-              <div className="max-w-[88%] sm:max-w-[80%] lg:max-w-[70%] bg-card border border-border p-3.5 sm:p-4 rounded-2xl rounded-tl-none shadow-sm space-y-2 relative group">
+              <div className="flex-1 min-w-0 max-w-[calc(100%-2.5rem)] bg-card border border-border p-3 sm:p-4 rounded-2xl rounded-tl-none shadow-sm space-y-2 relative group">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-semibold text-primary text-sm sm:text-base leading-snug">{msg.text}</p>
+                  <p className="font-semibold text-primary text-sm sm:text-base leading-snug break-words">{msg.text}</p>
                   <button
                     onClick={() => speakText(msg.text)}
                     className="p-1.5 rounded-lg bg-muted text-secondary hover:bg-accent hover:text-white transition-colors shrink-0"
@@ -259,7 +261,7 @@ export default function IntakePage() {
                 </div>
 
                 {currentQ && msg.text.includes(currentQ.question[language]?.substring(0, 10) || "") && (
-                  <p className="text-xs text-muted-foreground">{currentQ.subtext[language] || currentQ.subtext.en}</p>
+                  <p className="text-xs text-muted-foreground break-words">{currentQ.subtext[language] || currentQ.subtext.en}</p>
                 )}
               </div>
             </div>
@@ -267,11 +269,11 @@ export default function IntakePage() {
         })}
 
         {isLoading && (
-          <div className="flex gap-3 items-start">
+          <div className="flex gap-2 sm:gap-3 items-start w-full">
             <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="bg-card border border-border px-4 py-3 rounded-2xl rounded-tl-none shadow-sm text-xs text-muted-foreground animate-pulse">
+            <div className="flex-1 min-w-0 bg-card border border-border px-4 py-3 rounded-2xl rounded-tl-none shadow-sm text-xs text-muted-foreground animate-pulse">
               Analyzing criteria with YojanaMitra LangGraph agent in {langLabelMap[language]}...
             </div>
           </div>
@@ -279,12 +281,12 @@ export default function IntakePage() {
 
         {/* Quick Option Pills */}
         {!isLoading && currentQ && (
-          <div className="pl-9 sm:pl-11 pt-1 flex flex-wrap gap-2">
+          <div className="pl-0 sm:pl-10 pt-1 flex flex-wrap gap-1.5 sm:gap-2 w-full">
             {(currentQ.quickOptions[language] || currentQ.quickOptions.en).map((opt) => (
               <button
                 key={opt}
                 onClick={() => handleSend(opt)}
-                className="px-3 sm:px-3.5 py-2 rounded-xl bg-card border border-accent/40 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-accent"
+                className="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-card border border-accent/40 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {opt}
               </button>
@@ -341,8 +343,8 @@ export default function IntakePage() {
       )}
 
       {/* Fixed Bottom Input Bar using dvh and pb-safe */}
-      <div className="fixed bottom-16 lg:bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3 pb-safe">
-        <div className="max-w-3xl mx-auto flex items-center gap-2">
+      <div className="fixed bottom-16 lg:bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-2.5 sm:p-3 pb-safe w-full max-w-full overflow-hidden">
+        <div className="max-w-3xl mx-auto flex items-center gap-2 w-full px-1">
           {isSupported ? (
             <MicButton
               isListening={isListening}

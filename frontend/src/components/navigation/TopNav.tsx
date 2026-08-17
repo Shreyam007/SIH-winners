@@ -34,18 +34,18 @@ export default function TopNav() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm w-full max-w-full overflow-hidden">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 w-full">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 sm:gap-2.5 text-primary hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-accent rounded-md p-1 shrink-0"
+          className="flex items-center gap-2 text-primary hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-accent rounded-md p-1 shrink-0"
           aria-label="YojanaMitra Home"
         >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-accent flex items-center justify-center text-white shadow-sm shrink-0">
-            <Landmark className="w-5 h-5 sm:w-6 sm:h-6" />
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-accent flex items-center justify-center text-white shadow-sm shrink-0">
+            <Landmark className="w-4 h-4 sm:w-6 sm:h-6" />
           </div>
-          <div>
+          <div className="shrink-0">
             <span className="font-bold text-base sm:text-lg tracking-tight block text-primary leading-none">
               {t("appName")}
             </span>
@@ -78,23 +78,23 @@ export default function TopNav() {
         </nav>
 
         {/* Action Controls: Language Toggle & User Profile */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             onClick={handleLangToggle}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted text-secondary hover:bg-border transition-colors text-xs font-semibold focus-visible:ring-2 focus-visible:ring-accent min-h-[38px]"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-muted text-secondary hover:bg-border transition-colors text-xs font-semibold focus-visible:ring-2 focus-visible:ring-accent min-h-[36px] shrink-0"
             aria-label="Change language"
             title="Switch Language (EN / HI / MR)"
           >
-            <Globe className="w-3.5 h-3.5 text-accent" />
+            <Globe className="w-3.5 h-3.5 text-accent shrink-0" />
             <span>{langLabels[language]}</span>
           </button>
 
           <Link
             href="/login"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors text-xs font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-accent min-h-[38px]"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors text-xs font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-accent min-h-[36px] shrink-0"
             aria-label="User Account"
           >
-            <User className="w-3.5 h-3.5" />
+            <User className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">{user?.name ? user.name.split(" ")[0] : t("login")}</span>
           </Link>
         </div>
